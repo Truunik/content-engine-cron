@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# User-specific config (copy from *.example.* and edit locally)
+profile.json
+schedule.json
+score_config.json
+templates.md
+calendar.md
+intro_script.md
+
+# Generated artifacts
+content_schedule.ics
+current_week.json
+weekly_report.md
+tracker.csv
+.gist_id
+*.log
+
+# Raw analytics — may contain follower-level data
+data/x_raw/*.csv
+data/yt_raw/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store

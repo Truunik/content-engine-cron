@@ -1,0 +1,84 @@
+{
+  "timezone": "Europe/Berlin",
+  "daily_slots": [
+    {
+      "time": "08:30",
+      "duration_min": 15,
+      "summary": "Slot 1 — Morning ritual",
+      "description": "1-line morning post with a hook. Tease slot 2 or 3.\n\nTemplate: templates.md → Slot 1"
+    },
+    {
+      "time": "10:30",
+      "duration_min": 30,
+      "summary": "Slot 2 — Insight: {cue}",
+      "description": "Cue: {cue}\n\nRules:\n• Substantive, not a one-liner\n• Specific entity + a number where possible\n• Outbound link in REPLY, not main post\n• No hashtags\n\nTemplate: templates.md → Slot 2"
+    },
+    {
+      "time": "13:30",
+      "duration_min": 30,
+      "summary": "Slot 3 — Builder log: {cue}",
+      "description": "Cue: {cue}\n\nProof-of-work format. Screenshot helps.\n\nTemplate: templates.md → Slot 3"
+    },
+    {
+      "time": "16:30",
+      "duration_min": 30,
+      "summary": "Slot 4 — Opinion: {cue}",
+      "description": "Cue: {cue}\n\nContrarian. Specific. Named mechanism.\n\nTemplate: templates.md → Slot 4"
+    },
+    {
+      "time": "20:00",
+      "duration_min": 20,
+      "summary": "Slot 5 — Personal / story",
+      "description": "Image + 1 short story. Travel, family, build moment, conference.\n\nTemplate: templates.md → Slot 5"
+    }
+  ],
+  "sunday_events": [
+    {
+      "time": "10:00",
+      "duration_min": 60,
+      "kind": "thread",
+      "summary": "Sunday thread: {thread}",
+      "description": "Hook → Stake → Body (one claim per post) → Synthesis → CTA.\n\nThread topic: {thread}\n\nTemplate: templates.md → Sunday thread"
+    },
+    {
+      "time": "14:00",
+      "duration_min": 120,
+      "kind": "batch",
+      "summary": "Batch: draft next week's content",
+      "description": "Draft 5 days × slots 2–4 ahead of time. Use templates.md. Save in your notes app or queue file.\n\nGoal: free up weekday time for other tasks. Treat this as the most important block of the week."
+    },
+    {
+      "time": "18:00",
+      "duration_min": 15,
+      "kind": "review",
+      "summary": "Weekly review: run score.py",
+      "description": "Drop your platform analytics CSV(s) in data/x_raw/ and/or data/yt_raw/, then run:\n  python3 score.py\n\nRead weekly_report.md. Mark 1–2 winners → next week's franchise."
+    }
+  ],
+  "weekly_themes": [
+    {
+      "name": "Build in public",
+      "sunday_thread": "What I shipped this week and what I learned",
+      "cues": {
+        "0": ["Insight from this week's work", "Build log #1 — what you started", "Hot take on a current trend in your space"],
+        "1": ["Risk / pitfall you're seeing", "Demo screenshot or short clip", "Quote-reply someone's take with your read"],
+        "2": ["Deeper insight piece", "Build log #2 — what broke", "Contrarian read on a popular tool or approach"],
+        "3": ["Postmortem in 5 bullets — recent event in your domain", "Coworking / setup pic", "Most people think X. The real reason is Y."],
+        "4": ["Synthesis insight tying the week together", "Build log #3 — what shipped", "Strong take on the week's biggest news"],
+        "5": ["Lighter community piece", "Behind-the-scenes screenshot", "Reflection or question to audience"]
+      }
+    },
+    {
+      "name": "Positioning week",
+      "sunday_thread": "If you only follow me for one thing, follow me for this.",
+      "cues": {
+        "0": ["Uncomfortable take #1", "Live demo / show your work", "Set up the week's central argument"],
+        "1": ["Risk you're watching", "Output / artifact screenshot", "Counter the consensus take on Mon's story"],
+        "2": ["Uncomfortable take #2", "Build update", "Strong opinion on a recent decision in your space"],
+        "3": ["Postmortem in 5 bullets", "Live demo #2", "Predict next month's story"],
+        "4": ["Uncomfortable take #3 — synthesis", "Closing build update of the month", "Tease the position thread"],
+        "5": ["Reflection on the month", "Personal / family", "Light take"]
+      }
+    }
+  ]
+}

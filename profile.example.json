@@ -1,0 +1,28 @@
+{
+  "name": "Your Name",
+  "handle": "@your_handle",
+  "bio_paragraph": "One paragraph that tells the planning model who you are, what you build or work on, and what makes your perspective specific. Mention concrete things — projects, products, tools, beats — that the planner can reference back when generating cues.",
+  "domain_descriptor": "your-domain",
+  "slot_topics": {
+    "1": "Morning ritual / hook",
+    "2": "Domain insight or analysis",
+    "3": "Builder log / proof of work",
+    "4": "Strong opinion / contrarian",
+    "5": "Personal / story"
+  },
+  "search_queries": [
+    "Top 5-10 stories from the past 7 days in your primary topic — name specific events, products, decisions",
+    "2-3 stories from your secondary topic",
+    "Any major tooling / framework news in your space"
+  ],
+  "rules": [
+    "Reference only real, verifiable events. Never fabricate numbers, names, or claims. If web_search did not surface it, do not include it.",
+    "Each cue names a specific entity, parameter, or numerical fact. Specifics over generalities.",
+    "Cues are prompts to write the post, not the post itself. ~1 sentence each. Lead with the angle, not the platitude.",
+    "Stay inside the week's theme but make cues current. The theme defines the *frame*; the trending stories provide the *content*.",
+    "Slot 3 (Builder) is about your own work — projects, tools, demos — doing something specific. It can tie in trending stories, but the cue is about your output, not the news.",
+    "Slot 4 (Opinion) is contrarian. Cue should set up a take, not state it for you.",
+    "No hashtags. No generic \"what do you think?\" prompts. No breathless hype.",
+    "Voice: describe your tone here — e.g. \"dry, specific, analytical. Not a hype account.\""
+  ]
+}

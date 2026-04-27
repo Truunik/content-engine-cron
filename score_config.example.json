@@ -1,0 +1,37 @@
+{
+  "pillar_keywords": {
+    "gm": ["good morning", "gm ", "gm.", "gm,", "gm—", "gm to", "gm from"],
+    "event": [
+      "conference", "hackathon", "irl", "panel", "meetup", "summit"
+    ],
+    "personal": [
+      "family", "kids", "wife", "husband", "birthday", "sick", "tired",
+      "weekend", "vacation", "daughter", "son", "father", "mother"
+    ],
+    "builder": [
+      "shipped", "demo", "prompt", "i built", "i gave", "build log",
+      "screenshot", "watch this", "here's what", "open-sourced"
+    ],
+    "domain": [
+      "REPLACE",
+      "with",
+      "keywords",
+      "specific",
+      "to",
+      "your",
+      "primary",
+      "topic"
+    ]
+  },
+  "hook_phrases": {
+    "contrarian": [
+      "wrong", "actually", "real reason", "underrated", "missing", "miss the",
+      "uncomfortable", "everyone is", "nobody is", "no one is", "isn't"
+    ],
+    "proof_of_work": [
+      "i built", "i gave", "shipped", "build log", "screenshot",
+      "here's the log", "here is what", "demo:", "i made", "watch this"
+    ],
+    "warning": ["watch out", "danger", "exposed", "fragile", "breaks", "fails"]
+  }
+}

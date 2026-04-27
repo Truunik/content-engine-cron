@@ -1,0 +1,86 @@
+name: Weekly content plan
+
+# Runs every Sunday at 18:00 UTC. Adjust the cron to your preferred time.
+# Required repo secrets:
+#   ANTHROPIC_API_KEY  — your Anthropic API key
+#   PROFILE_JSON       — full contents of your profile.json
+#   SCHEDULE_JSON      — full contents of your schedule.json
+# Optional repo secrets:
+#   SCORE_CONFIG_JSON  — only needed if score.py runs in CI (it doesn't here)
+#   GIST_ID            — pin a specific gist ID (otherwise the first run creates one
+#                        and you must paste the ID into this secret to keep it stable)
+#
+# How to set up:
+#   1. Fork this repo, then in your fork: Settings → Secrets and variables →
+#      Actions → New repository secret. Add the three required secrets above.
+#   2. (Optional) Settings → Actions → General → Workflow permissions →
+#      "Read and write permissions" so the built-in GITHUB_TOKEN can edit gists.
+#      Then add `gist` scope to a Personal Access Token if `gh gist edit` fails —
+#      gist editing currently requires a PAT, not the default GITHUB_TOKEN.
+#      See README "GitHub Actions" section for details.
+
+on:
+  schedule:
+    - cron: '0 18 * * 0'   # 18:00 UTC every Sunday
+  workflow_dispatch:        # also allow manual trigger from the Actions tab
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Materialise configs from secrets
+        env:
+          PROFILE_JSON:  ${{ secrets.PROFILE_JSON }}
+          SCHEDULE_JSON: ${{ secrets.SCHEDULE_JSON }}
+        run: |
+          if [[ -z "$PROFILE_JSON" || -z "$SCHEDULE_JSON" ]]; then
+            echo "::error::PROFILE_JSON and SCHEDULE_JSON repo secrets are required."
+            exit 1
+          fi
+          printf '%s' "$PROFILE_JSON"  > profile.json
+          printf '%s' "$SCHEDULE_JSON" > schedule.json
+          python3 -c "import json; json.load(open('profile.json'))"  || (echo "PROFILE_JSON is not valid JSON" && exit 1)
+          python3 -c "import json; json.load(open('schedule.json'))" || (echo "SCHEDULE_JSON is not valid JSON" && exit 1)
+
+      - name: Compute next Monday
+        id: monday
+        run: |
+          NEXT=$(python3 -c "
+          import datetime
+          t = datetime.date.today()
+          delta = (0 - t.weekday()) % 7 or 7
+          print(t + datetime.timedelta(days=delta))
+          ")
+          echo "next_monday=$NEXT" >> "$GITHUB_OUTPUT"
+
+      - name: Plan next week
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 weekly_planner.py --start "${{ steps.monday.outputs.next_monday }}"
+
+      - name: Build calendar (1 week)
+        run: python3 build_calendar.py --start "${{ steps.monday.outputs.next_monday }}" --weeks 1
+
+      - name: Publish to Gist
+        env:
+          # Needs `gist` scope. The default GITHUB_TOKEN may not work — set
+          # GH_PAT_GIST to a PAT with `gist` scope and use that instead.
+          GH_TOKEN: ${{ secrets.GH_PAT_GIST || secrets.GITHUB_TOKEN }}
+          GIST_ID:  ${{ secrets.GIST_ID }}
+        run: |
+          if [[ -n "${GIST_ID:-}" ]]; then
+            echo "$GIST_ID" > .gist_id
+          fi
+          bash publish.sh
+          if [[ -f .gist_id && -z "${GIST_ID:-}" ]]; then
+            echo "::notice::First run created gist $(cat .gist_id) — add it as repo secret GIST_ID to keep it stable."
+          fi
